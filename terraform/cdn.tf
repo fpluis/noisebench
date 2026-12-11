@@ -91,6 +91,12 @@ resource "aws_cloudfront_distribution" "site" {
   price_class         = var.price_class
   aliases             = [var.domain_name, "www.${var.domain_name}"]
 
+  logging_config {
+    bucket          = aws_s3_bucket.logs.bucket_domain_name
+    prefix          = "${var.domain_name}/"
+    include_cookies = false
+  }
+
   origin {
     domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
     origin_id                = "s3-site"
